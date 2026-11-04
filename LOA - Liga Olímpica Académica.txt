@@ -1,0 +1,40 @@
+LAO - Liga Acdémica Olímpica
+Primeira fase: 
+ - Ensino particular: de 1 a 6 classe - comunitárias e privadas.
+
+Essas escolas vem fechar uma lacuna que o estado tem: garantir um ensino de maior qualidade - infrastrutura, pessoal capacitado, aulas extra-curriculares etc.
+
+O objectivo principal, ajudar as escolas a melhorar os seus serviços. 
+A plataforma vem para medir a força entre elas, de forma "Polight".
+
+O que é, o regulamento - com opção de download em .pdf (O que se espera do dono da Plataforma, o que se espera dos Gestores das escolas e Encarregados de educação), 
+Missão, Visão, Valor(es).
+
+ZIP - distribuíção das escolas por região/zonas.
+
+Melhorias da Plataforma LAO - Liga Acdémica Olímpica
+- No navbar: Home, Sobre, Funcionalidades - Requisitar Demo
+
+
+
+Explora Modelos de exposição da Plataforma.
+
+
+Dividido em 3 trimestres: Primeiro e Segundo acumula pontos e o terceiro representam a gala final:
+ - Primeiro round participam tantos quantos a escola deseja e somente transitam 25 alunos
+ - Segundo round trasintam 15 alunos
+ - Terceiro round trasintam 5 alunos
+
+
+Ideia geral: dar visibilidade da qualidade das instituíções de ensino, que numa primeira fase estará focado no ensino particular fundamental.
+
+Questões:
+ - Existem olimpíadas atualmente?
+
+Dificudades:
+ - Garantir a logística(transporte, lanche).
+
+
+Criar Redes sociais - (Facebook, Youtube)
+Garantir parcerias com forncedores de Material escolar: Livrarias
+Garantir parcerias com produtores de "folhas de exercícios"

@@ -1,0 +1,8 @@
+{
+  "/admin/resultados/page": "app/admin/resultados/page.js",
+  "/admin/ranking/page": "app/admin/ranking/page.js",
+  "/admin/competicoes/page": "app/admin/competicoes/page.js",
+  "/admin/regioes/page": "app/admin/regioes/page.js",
+  "/admin/escolas/page": "app/admin/escolas/page.js",
+  "/admin/alunos/page": "app/admin/alunos/page.js"
+}
