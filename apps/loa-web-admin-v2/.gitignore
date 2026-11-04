@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Node.js
+node_modules/
+.npm/
+
+# Next.js
+.next/
+out/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
