@@ -14,11 +14,11 @@ export default function Home() {
   return (
     <>
       <HeroSlider />
-      <section className="pillars">
+      {/* <section className="pillars">
         {pillars.map(([ic, a, b]) => (
           <div key={a}><img src={`/img/pillar-${ic}.png`} alt="" /><p className="serif"><strong>{a}</strong><span>{b}</span></p></div>
         ))}
-      </section>
+      </section> */}
 
       <section id="jornada" className="journey">
         <div className="jbg" aria-hidden="true" />

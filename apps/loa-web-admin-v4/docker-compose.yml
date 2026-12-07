@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env          # SMTP_* e restantes segredos (nunca vão para dentro da imagem)
+    expose:
+      - "3000:3000"              # só acessível pelo Caddy, não pela internet
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data     # guarda os certificados HTTPS
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
