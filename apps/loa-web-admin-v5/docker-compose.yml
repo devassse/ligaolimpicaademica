@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: loa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: loa
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loa -d loa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # sem "ports": a base de dados só é acessível pela rede interna do compose
+
+  migrate:                       # aplica as migrations do Prisma e termina
+    build:
+      context: .
+      target: migrator
+    environment:
+      DATABASE_URL: postgresql://loa:${POSTGRES_PASSWORD}@db:5432/loa?schema=public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env               # DOMAIN, SMTP_*, ADMIN_*, AUTH_SECRET (nunca vão para dentro da imagem)
+    environment:
+      DATABASE_URL: postgresql://loa:${POSTGRES_PASSWORD}@db:5432/loa?schema=public
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads    # fotos das redações
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    expose:
+      - "3000"                   # só acessível pelo Caddy, não pela internet
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data         # guarda os certificados HTTPS
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:

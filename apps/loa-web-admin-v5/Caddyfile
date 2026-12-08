@@ -1,0 +1,10 @@
+# HTTPS automático (Let's Encrypt). O domínio vem da variável DOMAIN do ficheiro .env
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+# Redireciona www -> domínio principal (só funciona se o DNS de www também apontar para o VPS)
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

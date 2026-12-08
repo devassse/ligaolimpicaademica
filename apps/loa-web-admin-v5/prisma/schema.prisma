@@ -1,0 +1,58 @@
+generator client {
+  provider      = "prisma-client-js"
+  // linux-musl-openssl-3.0.x = imagem Docker node:22-alpine
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EstadoInscricao {
+  NOVA
+  VISTA
+}
+
+/// Submissões do formulário "Envie a redação aqui!".
+/// A foto fica em disco (UPLOAD_DIR/<id>.<ext> e <id>.thumb.jpg); aqui guardamos só os metadados.
+model Inscricao {
+  id           String          @id @default(uuid())
+  encarregado  String
+  aluno        String
+  idade        Int
+  fotoMime     String
+  fotoBytes    Int
+  estado       EstadoInscricao @default(NOVA)
+  emailEnviado Boolean         @default(false)
+  vistaEm      DateTime?
+  createdAt    DateTime        @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([estado])
+  @@map("inscricoes")
+}
+
+enum EstadoDemo {
+  POR_RESPONDER
+  RESPONDIDO
+}
+
+/// Pedidos do formulário "Requisitar Demo".
+model PedidoDemo {
+  id           String     @id @default(uuid())
+  nome         String
+  escola       String
+  email        String
+  telefone     String?
+  cargo        String
+  mensagem     String?
+  estado       EstadoDemo @default(POR_RESPONDER)
+  emailEnviado Boolean    @default(false)
+  respondidoEm DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([estado])
+  @@map("pedidos_demo")
+}
