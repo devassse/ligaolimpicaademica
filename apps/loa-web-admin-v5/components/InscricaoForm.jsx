@@ -60,9 +60,9 @@ export default function InscricaoForm() {
     return (
       <div className="form-ok" role="status">
         <CheckCircle2 size={44} />
-        <h3 className="serif">Inscrição enviada</h3>
-        <p>Obrigado! Recebemos os dados do aluno e entraremos em contacto em breve.</p>
-        <button className="btn ghost" onClick={() => setStatus("idle")}>Enviar outra inscrição</button>
+        <h3 className="serif">Redação enviada</h3>
+        <p>Obrigado! Recebemos a redação e entraremos em contacto em breve.</p>
+        <button className="btn ghost" onClick={() => setStatus("idle")}>Enviar outra redação</button>
       </div>
     );
   }
