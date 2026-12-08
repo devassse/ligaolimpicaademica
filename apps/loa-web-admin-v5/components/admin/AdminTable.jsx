@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Search, Eye, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import Avatar from "./Avatar";
 import DetailDrawer from "./DetailDrawer";
@@ -58,7 +59,7 @@ export default function AdminTable({ columns, rows, filters = [], searchKeys = [
                   <td key={c.key} className={c.type === "num" ? "r" : ""}>
                     {c.type === "photo" ? <Avatar photo={r.photo} name={r.aluno} size={44} square />
                       : c.type === "badge" ? <span className={`ad-badge ${slug(r[c.key])}`}>{r[c.key]}</span>
-                      : c.type === "num" ? <b>{r[c.key]}</b>
+                      : c.type === "num" ? (c.href ? <Link href={c.href(r)} className="ad-numlink" onClick={(e) => e.stopPropagation()} title="Ver alunos"><b>{r[c.key]}</b></Link> : <b>{r[c.key]}</b>)
                       : c.type === "person" ? <div className="ad-person"><Avatar photo={r.photo} name={r[c.key]} initials={r.detail?.initials} size={38} square={r.square} /><div><b>{r[c.key]}</b>{c.sub && <small>{r[c.sub]}</small>}</div></div>
                       : r[c.key]}
                   </td>

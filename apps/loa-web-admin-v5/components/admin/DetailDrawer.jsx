@@ -30,6 +30,7 @@ export default function DetailDrawer({ detail, onClose }) {
         </section>
       ))}
       {detail.actions?.map((a) => <button key={a.label} type="button" className={`btn ghost ad-dact${a.danger ? " danger" : ""}`} onClick={() => a.onClick(onClose)}>{a.label}</button>)}
+      {detail.links?.map((l) => <Link key={l.href} href={l.href} className={`btn ${l.ghost ? "ghost" : "gold"} ad-dlink`} onClick={onClose}>{l.label} <ArrowRight size={16} /></Link>)}
       {detail.link && <Link href={detail.link.href} className="btn gold ad-dlink" onClick={onClose}>{detail.link.label} <ArrowRight size={16} /></Link>}
     </Drawer>
   );
